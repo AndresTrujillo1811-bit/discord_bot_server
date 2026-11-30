@@ -32,7 +32,7 @@ async def on_member_join(member):
 async def on_message(message): # triggers for every message the bot can see
     username = message.author.display_name
     channel = str(message.channel.name)
-    user_message = str(message.content)
+    user_message = str(message.content).lower().strip()
 
     print(f"Message {user_message} by {username} on {channel}")
 
@@ -40,34 +40,34 @@ async def on_message(message): # triggers for every message the bot can see
         return
 
     if channel == "general": # replies in general chat
-        if user_message.lower() in ("heeey", "hi", "hello", "what's up, wassup", "hey"):
+        if user_message in ("heeey", "hi", "hello", "what's up, wassup", "hey"):
             await message.channel.send(f"Hello {username}!")
             return
 
-        elif user_message.lower() in ("bye", "see u", "see you", "goodbye"):
+        elif user_message in ("bye", "see u", "see you", "goodbye"):
             await message.channel.send(f"Bye {username}!")
 
-        elif "time" in user_message.lower() or "clock" in user_message.lower():
+        elif "time" in user_message or "clock" in user_message:
             current_time = datetime.now().strftime("%H:%M")
             await message.channel.send(f"The clock is {current_time}.")
 
-        elif "year" in user_message.lower():
+        elif "year" in user_message:
             current_year = datetime.now().year
             await message.channel.send(f"The year is {current_year}!")
 
-        elif "food" in user_message.lower():
+        elif "food" in user_message:
             foods = ["Sushi", "Pizza", "Hamburger", "Pasta", "Tacos"]
             await message.channel.send(f"I like {random.choice(foods)}")
 
-        elif "drink" in user_message.lower():
+        elif "drink" in user_message:
             drinks = ["Coca-Cola", "Oreo milkshake", "Coffee", "Fanta", "Tea", "Beer"]
             await message.channel.send(f"I like {random.choice(drinks)}")
 
-        elif "hobby" in user_message.lower():
+        elif "hobby" in user_message:
             hobbies = ["watch football", "play videogames", "listen to music", "code programs", "watch series"]
             await message.channel.send(f"I like to {random.choice(hobbies)}")
 
-        elif "sport" in user_message.lower():
+        elif "sport" in user_message:
             sports = ["football", "basket", "baseball", "golf"]
             await message.channel.send(f"I like {random.choice(sports)}")
 
